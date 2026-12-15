@@ -175,8 +175,59 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
 
 #song { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 .wrap { position: relative; z-index: 2; }
-.hero .note { position: absolute; right: 40px; bottom: calc(12vh + 70px); z-index: 2; max-width: 230px; text-align: right; color: var(--muted); font-size: 11px; line-height: 1.6; }
-@media (max-width: 900px) { .hero .note { display: none; } }
+
+/* olo bridge + next figure */
+.olo { display: grid; grid-template-columns: 7fr 5fr; gap: 40px; align-items: end; margin-bottom: 96px; }
+.olo .pic { position: relative; display: block; overflow: hidden; background: #efe3d8; aspect-ratio: 3 / 4; }
+.olo .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.olo a.pic:hover img { transform: scale(1.035); }
+.olo .meta { color: var(--ink-2); display: flex; gap: 18px; }
+.olo h3 { margin-top: 8px; font-size: 28px; font-weight: 700; letter-spacing: -.025em; line-height: 1.15; }
+.olo p { margin-top: 12px; font-size: 16px; max-width: 560px; }
+.next { margin: 0; }
+.panels { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 18px; overflow: hidden; background: linear-gradient(160deg, rgba(255,250,244,.97), rgba(247,234,225,.95)); border: 1px solid var(--line); box-shadow: 0 30px 60px -40px rgba(92,17,66,.35); }
+.panel { padding: 22px 22px 26px; }
+.panel + .panel { border-left: 1px solid var(--line); }
+.panel svg { width: 100%; height: auto; display: block; margin-bottom: 14px; overflow: visible; }
+.panel .k { color: var(--akane); display: block; }
+.panel p { margin-top: 8px; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
+.next figcaption a { color: var(--koki); }
+.panel .lbl { font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
+.trail { fill: none; stroke-width: 1.4; stroke-linecap: round; }
+.trail.a { stroke: var(--koki); }
+.trail.b { stroke: var(--akane); stroke-dasharray: 3 5; }
+.walker.a { fill: var(--koki); offset-path: path("M14 34 C 80 30, 120 60, 170 92 S 215 104, 228 104"); }
+.walker.b { fill: var(--akane); offset-path: path("M14 116 L 228 112"); }
+.walker { animation: walk 9s cubic-bezier(.45,.05,.55,.95) infinite; }
+@keyframes walk { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+.net line { stroke: var(--koki); stroke-opacity: .22; stroke-width: 1; }
+.net .hub { fill: var(--akane); }
+.net .rule { stroke: #FFFAF5; stroke-width: 1.2; stroke-linecap: round; }
+.net line.back { stroke: var(--akane); stroke-opacity: .7; stroke-dasharray: 3 4; animation: march 2.4s linear infinite reverse; }
+.net .hub-ring { fill: none; stroke: var(--akane); stroke-opacity: .35; animation: ring 4s ease-out infinite; transform-origin: 120px 80px; }
+.net .p { fill: var(--koki); animation: blink 4s ease-in-out infinite; }
+@keyframes ring { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(3.4); opacity: 0; } }
+@keyframes blink { 0%, 100% { fill-opacity: .35; } 50% { fill-opacity: 1; } }
+.olo-mark ellipse { fill: rgba(92,17,66,.08); stroke: var(--koki); stroke-width: 1.4; }
+.olo-mark path { stroke: var(--koki); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+.sound path, .smell path, .touch circle { fill: none; stroke: var(--akane); stroke-width: 1.3; stroke-linecap: round; }
+.sound path { animation: fadeup 3s ease-in-out infinite; }
+.sound path:nth-child(2) { animation-delay: .35s; } .sound path:nth-child(3) { animation-delay: .7s; }
+.smell path { stroke: var(--koki); stroke-opacity: .6; animation: rise 4s ease-in-out infinite; }
+.smell path:nth-child(2) { animation-delay: 1.4s; }
+.touch circle:nth-child(2) { animation: ring 3s ease-out infinite; transform-origin: 62px 76px; }
+@keyframes fadeup { 0%, 100% { opacity: .15; } 40% { opacity: 1; } }
+@keyframes rise { 0% { transform: translateY(8px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+.smell.planned path { stroke-dasharray: 2 4; }
+.p-beyond { background: repeating-linear-gradient(135deg, rgba(92,17,66,.025) 0 6px, transparent 6px 12px); }
+.ring circle { fill: var(--koki); animation: blink 5s ease-in-out infinite; }
+.reach { fill: none; stroke: var(--akane); stroke-width: 1.2; stroke-dasharray: 3 5; animation: march 2.4s linear infinite; }
+.dog path { fill: none; stroke: var(--akane); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes march { to { stroke-dashoffset: -16; } }
+@media (max-width: 1000px) { .panels { grid-template-columns: 1fr 1fr; } .panel:nth-child(3) { border-left: 0; } .panel:nth-child(n+3) { border-top: 1px solid var(--line); } }
+@media (max-width: 900px) { .olo { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: 72px; } }
+@media (max-width: 560px) { .panels { grid-template-columns: 1fr; } .panel + .panel { border-left: 0; border-top: 1px solid var(--line); } .panel svg { max-width: 250px; margin-left: auto; margin-right: auto; } }
+@media (prefers-reduced-motion: reduce) { .panel * { animation: none !important; } .walker { offset-distance: 70%; opacity: 1; } }
 
 /* reveal */
 .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
@@ -228,7 +279,6 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
     <p class="lede">Seven years building payment and AI products in Japan, at Uniqlo and Rakuten. This year I joined the first class of five in ChibaTech's Design and Science master's, to ask <b>who decides what AI measures, and what that does to people</b>.</p>
   </div>
   <span class="mono scroll">Scroll</span>
-  <p class="mono note">Two clouds of calls drifting into line, after Earth Species Project. Move to ripple, tap to call.</p>
 </section>
 
 <section class="block" id="research">
@@ -299,17 +349,70 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
       <li><span class="mono when">At work</span><h3>Agents for real users</h3><p>I build AI agents for personal finance. What they are told to notice can shape how people handle money.</p></li>
     </ol>
 
-    <p class="mono sub rv">Next</p>
-    <ol class="qs">
-      <li class="rv"><span class="mono tag">Twins</span><p>An AI twin acts as me. If we make choices together over time, does my sense of care drift toward the twin's? Would I notice, and would I choose that?</p></li>
-      <li class="rv"><span class="mono tag">Hidden rules</span><p>One agent's rules, used by many people, can change how a whole community handles money. Which rules let people and companies both do well, and how can a community question them while they can still change?</p></li>
-      <li class="rv"><span class="mono tag">Senses</span><p>Do touch, sound and smell change how people bond with an AI agent, and what they come to care about? Olo is where I test it.<br><a href="#olo">Olo ↓</a></p></li>
-    </ol>
+    <p class="mono sub rv">Where I will test senses</p>
+    <article class="olo rv" id="olo">
+      <div class="olo-pair">
+        <a class="pic" href="https://tubaali.github.io/olo/"><img src="tuba/olo-final.jpg" alt="Olo, a small six-legged robot" loading="lazy"></a>
+        <a class="pic" href="https://tubaali.github.io/olo/"><img src="tuba/six-legs.jpg" alt="Olo's six legs and servos" loading="lazy"></a>
+      </div>
+      <div>
+        <div class="meta mono"><span>2026</span><span>First hardware</span></div>
+        <h3>Olo, a robot that dances with you</h3>
+        <p>A six-legged, 12-servo robot I printed, wired and coded on an ESP32 in two months. A gentle pat and it dances, hold it too high and it panics. Next it gets a gas-sensor nose, to pick music by smell. I haven't tested it with people yet. That is where question c starts.</p>
+        <div class="links"><a href="https://tubaali.github.io/olo/">Site and videos →</a><a href="https://github.com/TubaAli/olo">GitHub →</a><a href="https://github.com/TubaAli/sim2real">sim2real →</a></div>
+      </div>
+    </article>
 
-    <div class="further rv">
-      <span class="mono tag">Further out</span>
-      <p>I think intelligence is more than human. My work started with a dog ranked last, and the care study asks how AI weighs animals, rivers and invented creatures. That pulls me toward two fields: how intelligence evolves across living things and groups, as in <a href="https://davidckrakauer.com/about-2">David Krakauer</a>'s work at the Santa Fe Institute, and using AI to understand other species, as at <a href="https://earthspecies.org/team/aza-raskin/">Aza Raskin</a>'s Earth Species Project.</p>
-    </div>
+    <p class="mono sub rv">Next</p>
+    <figure class="next rv" aria-label="Four questions I want to study next">
+      <div class="panels">
+        <div class="panel p-twin">
+          <svg viewBox="0 0 240 160" aria-hidden="true">
+            <path class="trail a" d="M14 34 C 80 30, 120 60, 170 92 S 215 104, 228 104"/>
+            <path class="trail b" d="M14 116 L 228 112"/>
+            <circle class="walker a" r="5"/><circle class="walker b" r="5"/>
+            <text x="14" y="22" class="lbl">me</text><text x="14" y="138" class="lbl">my AI twin</text>
+          </svg>
+          <span class="mono k">a · Twins</span>
+          <p>An AI twin makes choices with me for months. Does what I care about drift toward it? Would I notice?</p>
+        </div>
+        <div class="panel p-rules">
+          <svg viewBox="0 0 240 160" aria-hidden="true"><g class="net"></g></svg>
+          <span class="mono k">b · Hidden rules</span>
+          <p>One agent's rules shape how a whole community handles money. Which rules work for people and companies, and how can people question them early?</p>
+        </div>
+        <div class="panel p-sense">
+          <svg viewBox="0 0 240 160" aria-hidden="true">
+            <g class="olo-mark">
+              <ellipse cx="120" cy="92" rx="34" ry="18"/>
+              <path d="M96 104 l-12 16 M108 108 l-6 18 M120 110 v18 M132 108 l6 18 M144 104 l12 16 M90 98 l-16 10"/>
+            </g>
+            <g class="sound"><path d="M170 80 a16 16 0 0 1 0 24"/><path d="M182 72 a28 28 0 0 1 0 40"/><path d="M194 64 a40 40 0 0 1 0 56"/></g>
+            <g class="smell planned"><path d="M112 66 c-6 -8 6 -14 0 -22 s6 -14 0 -22"/><path d="M128 66 c-6 -8 6 -14 0 -22 s6 -14 0 -22"/></g>
+            <g class="touch"><circle cx="62" cy="76" r="4"/><circle cx="62" cy="76" r="12"/></g>
+            <text x="40" y="52" class="lbl">touch</text><text x="96" y="16" class="lbl">smell, soon</text><text x="186" y="140" class="lbl">sound</text>
+          </svg>
+          <span class="mono k">c · Senses</span>
+          <p>Do touch, sound and smell change how people bond with an agent, and what they come to care about?</p>
+        </div>
+        <div class="panel p-beyond">
+          <svg viewBox="0 0 240 160" aria-hidden="true">
+            <g class="ring"></g>
+            <path class="reach" d="M128 80 C 150 70, 168 70, 182 84"/>
+            <g class="dog" transform="translate(176 66)">
+              <path d="M6 22 C 10 14, 30 14, 36 20 L 42 12 C 44 8, 50 8, 50 14 L 48 22"/>
+              <path d="M44 12 C 42 22, 44 30, 42 36"/>
+              <path d="M10 22 L 8 40 M16 24 L 16 40 M30 24 L 30 40 M36 22 L 38 40"/>
+              <path d="M6 22 C 0 20, -2 12, 2 6"/>
+            </g>
+            <text x="58" y="150" class="lbl">people</text><text x="180" y="132" class="lbl">others</text>
+          </svg>
+          <span class="mono k">d · Further out</span>
+          <p>My care study asks how AI weighs animals. I'd like to learn how care shows up in other species.</p>
+        </div>
+      </div>
+      <figcaption class="mono"><span>Fig. 2 · What I want to study next</span><span>d is reading, not yet research: <a href="https://davidckrakauer.com/about-2">David Krakauer</a>, <a href="https://earthspecies.org/team/aza-raskin/">Aza Raskin</a></span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -317,19 +420,6 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
   <div class="wrap">
     <div class="head rv"><span class="mono num">03</span><h2>Making, <em>to learn a field</em></h2></div>
     <div class="works">
-
-      <article class="work wide rv" id="olo">
-        <div class="olo-pair">
-          <a class="pic" href="https://tubaali.github.io/olo/"><img src="tuba/olo-final.jpg" alt="Olo, a small six-legged robot" loading="lazy"></a>
-          <a class="pic" href="https://tubaali.github.io/olo/"><img src="tuba/six-legs.jpg" alt="Olo's six legs and servos" loading="lazy"></a>
-        </div>
-        <div>
-          <div class="meta mono"><span>2026</span><span>First hardware</span></div>
-          <h3>Olo, a robot that dances with you</h3>
-          <p>A six-legged, 12-servo robot I printed, wired and coded on an ESP32 in two months. A gentle pat and it dances, hold it too high and it panics. Next it gets a gas-sensor nose, to pick music by smell. A MuJoCo simulator runs on desktop and in the browser from the same robot file, so I can test moves before the real robot.</p>
-          <div class="links"><a href="https://tubaali.github.io/olo/">Site and videos →</a><a href="https://github.com/TubaAli/olo">GitHub →</a><a href="https://github.com/TubaAli/sim2real">sim2real →</a></div>
-        </div>
-      </article>
 
       <article class="work rv">
         <a class="pic" href="https://tubaali.github.io/middle-powers-hackathon/game/orbit.html"><img src="tuba/orbit-accord.jpg" alt="Orbit Accord, opening scene of the game" loading="lazy"></a>
@@ -609,6 +699,24 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
   if (reduce) { addEventListener('scroll', function () { draw(0); }, { passive: true }); return; }
   var prev = 0;
   (function loop(t) { if (t - prev > 30 && !document.hidden) { draw(t); prev = t; } requestAnimationFrame(loop); })(0);
+})();
+</script>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
+  var net = document.querySelector('.p-rules .net');
+  if (net) {
+    var n = 22, i, ang, r, x, y, pts = [];
+    for (i = 0; i < n; i++) { ang = i / n * Math.PI * 2 + (i % 3) * .12; r = 46 + (i * 37 % 23); x = 120 + Math.cos(ang) * r * 1.45; y = 80 + Math.sin(ang) * r * .95; pts.push([x, y]); el('line', { x1: 120, y1: 80, x2: x.toFixed(1), y2: y.toFixed(1) }, net); }
+    el('circle', { cx: 120, cy: 80, r: 7, class: 'hub-ring' }, net);
+    pts.forEach(function (q, j) { var c = el('circle', { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: 3.2, class: 'p' }, net); c.style.animationDelay = (j * .18) + 's'; });
+    [3, 10, 17].forEach(function (j) { var q = pts[j]; el('line', { x1: q[0].toFixed(1), y1: q[1].toFixed(1), x2: (120 + (q[0] - 120) * .3).toFixed(1), y2: (80 + (q[1] - 80) * .3).toFixed(1), class: 'back' }, net); });
+    el('rect', { x: 109, y: 71, width: 22, height: 18, rx: 4, class: 'hub' }, net);
+    el('path', { d: 'M114 77 h12 M114 81 h12 M114 85 h8', class: 'rule' }, net);
+  }
+  var ring = document.querySelector('.p-beyond .ring');
+  if (ring) for (var q = 0; q < 16; q++) { var an = q / 16 * Math.PI * 2, c = el('circle', { cx: (84 + Math.cos(an) * 44).toFixed(1), cy: (80 + Math.sin(an) * 44).toFixed(1), r: 3 }, ring); c.style.animationDelay = (q * .3) + 's'; }
 })();
 </script>
 </body>
