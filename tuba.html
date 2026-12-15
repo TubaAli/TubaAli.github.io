@@ -97,6 +97,7 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
 .stats span { color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 22px; }
 .links a { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--koki); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.links .soon { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px dashed var(--line); padding-bottom: 2px; }
 .links a:hover { color: var(--akane); border-color: var(--akane); }
 .small-list { margin-top: 40px; border-top: 1px solid var(--line); }
 .small-list .row { display: grid; grid-template-columns: 200px 1fr; gap: 40px; padding: 20px 0; border-bottom: 1px solid var(--line); }
@@ -131,7 +132,7 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
 /* end */
 .end { position: relative; padding: 140px 0 60px; border-top: 1px solid var(--line); overflow: hidden; }
 #komorebi2 { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .75; }
-.end .wrap { position: relative; z-index: 1; }
+.end .wrap { position: relative; z-index: 2; }
 .end .lab { color: var(--akane); margin-bottom: 22px; }
 .end h2 { font-size: clamp(44px, 8vw, 116px); font-weight: 800; letter-spacing: -.045em; line-height: .95; }
 .end h2 a { text-decoration: none; }
@@ -159,6 +160,23 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
 @media (max-width: 1000px) { .path { grid-template-columns: 1fr 1fr; } .path li, .path li + li { padding: 24px 20px 20px 0; border-left: 0; border-bottom: 1px solid var(--line); } .path li::before, .path li + li::before { left: 0; } }
 @media (max-width: 900px) { .komorebi { margin: 0 0 44px; } }
 @media (max-width: 560px) { .path { grid-template-columns: 1fr; } }
+
+
+.statement { font-size: clamp(22px, 2.5vw, 32px); line-height: 1.35; letter-spacing: -.015em; font-weight: 500; max-width: 900px; margin: -16px 0 72px 240px; }
+.sub { color: var(--akane); margin: 0 0 18px 0; }
+#direction .path { margin-bottom: 72px; }
+#direction .path p { color: var(--ink-2); }
+.further { display: grid; grid-template-columns: 200px 1fr; gap: 40px; margin-top: 56px; padding: 28px 0 0; }
+.further .tag { color: var(--muted); padding-top: 6px; }
+.further p { max-width: 820px; font-size: 18px; line-height: 1.6; color: var(--ink-2); }
+.further a { color: var(--koki); }
+@media (max-width: 900px) { .statement { margin: 0 0 48px; } .further { grid-template-columns: 1fr; gap: 10px; } }
+
+
+#song { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.wrap { position: relative; z-index: 2; }
+.hero .note { position: absolute; right: 40px; bottom: calc(12vh + 70px); z-index: 2; max-width: 230px; text-align: right; color: var(--muted); font-size: 11px; line-height: 1.6; }
+@media (max-width: 900px) { .hero .note { display: none; } }
 
 /* reveal */
 .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
@@ -188,12 +206,13 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
 </head>
 <body>
 
+<canvas id="song" aria-hidden="true"></canvas>
 <header class="top" id="top">
   <div class="wrap">
     <a class="mark" href="#">Tuba Ali<span>.</span></a>
     <nav>
       <a href="#research">Research</a>
-      <a href="#path" class="hide-s">Path</a>
+      <a href="#direction" class="hide-s">Direction</a>
       <a href="#making">Making</a>
       <a href="https://tubaali.github.io/tuba-portfolio/" class="hide-xs">Builder</a>
       <a href="tuba/Tuba-Ali-Research-CV.pdf" class="cv">CV ↓</a>
@@ -209,6 +228,7 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
     <p class="lede">Seven years building payment and AI products in Japan, at Uniqlo and Rakuten. This year I joined the first class of five in ChibaTech's Design and Science master's, to ask <b>who decides what AI measures, and what that does to people</b>.</p>
   </div>
   <span class="mono scroll">Scroll</span>
+  <p class="mono note">Two clouds of calls drifting into line, after Earth Species Project. Move to ripple, tap to call.</p>
 </section>
 
 <section class="block" id="research">
@@ -228,7 +248,7 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
           <div><b>482,160</b><span class="mono">answers</span></div>
           <div><b>.61–.88</b><span class="mono">ρ with people</span></div>
         </div>
-        <div class="links"><a href="https://tuba-sds.github.io/Final-APS/APS_Presentation_v2.html">Slides from the first study →</a></div>
+        <div class="links"><span class="soon">Full paper · coming soon</span></div>
       </div>
     </article>
 
@@ -243,7 +263,7 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
     </article>
 
     <div class="small-list rv">
-      <div class="row"><span class="mono">2026 · Coursework</span><div><b>Fairness across traditions</b><p>A working definition of fairness, how Asian and Western ethics differ on it, and how countries approach AI safety. <a href="https://tuba-sds.github.io/fairness-across-traditions/">Notebook</a></p></div></div>
+      <div class="row"><span class="mono">2026 · Reading notes</span><div><b>Fairness across traditions</b><p>A working definition of fairness, how Asian and Western ethics differ on it, and how countries approach AI safety. <a href="https://tuba-sds.github.io/fairness-across-traditions/">Notebook</a></p></div></div>
       <div class="row"><span class="mono">2019 · Paper</span><div><b>Peer-reviewed paper at ICACM 2019</b><p>Delhi Technological University. Published as a chapter in the Springer book <i>Advances in Computing and Intelligent Systems</i>.</p></div></div>
       <div class="row"><span class="mono">2019 · Winner</span><div><b>Rog Alert, Smart India Hackathon</b><p>A machine learning app to report, track and predict disease outbreaks.</p></div></div>
     </div>
@@ -265,16 +285,31 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
   </div>
 </section>
 
-<section class="block" id="path">
+<section class="block" id="direction">
   <div class="wrap">
-    <div class="head rv"><span class="mono num">02</span><h2>How the question <em>formed</em></h2></div>
-    <ol class="path">
-      <li class="rv"><span class="mono when">Speculative design</span><h3>A dog ranked last</h3><p>I set out to design a dog breed with beauty and brains. The Afghan hound ranked last in a well-known ranking of dog intelligence, one built mostly on obedience. Who defines intelligence, and whose interests does the measure serve?</p></li>
-      <li class="rv"><span class="mono when">Antidisciplinary studio</span><h3>Agents rewarded only to survive</h3><p>In a fishing-village simulation, many agents shared one fishing ground. I rewarded my fisher for survival, and the agents could not work together or trust each other. They became what I rewarded.</p><div class="links"><a href="https://tuba-sds.github.io/mp1-deck/">Bayesian fishing →</a><a href="https://tuba-sds.github.io/mp2-deck/">Explore or exploit →</a></div></li>
-      <li class="rv"><span class="mono when">With Joe Austerweil</span><h3>What AI treats as mattering</h3><p>So I asked what models already value. They can tell who feels, but protect by legal status.</p><div class="links"><a href="#who-counts">The care study ↑</a></div></li>
-      <li class="rv"><span class="mono when">Thesis</span><h3>Who speaks for those not in the deal</h3><p>When agents trade for us, someone is always missing from the table. Can an agent hold their seat?</p><div class="links"><a href="#proxies">The thesis ↑</a></div></li>
-      <li class="rv"><span class="mono when">At work</span><h3>Agents that act for real users</h3><p>At Rakuten I build AI agents for personal finance. What an agent is told to pay attention to shapes how people handle their money, often without them noticing.</p></li>
+    <div class="head rv"><span class="mono num">02</span><h2>Where this <em>is heading</em></h2></div>
+    <p class="statement rv">Today we judge AI mostly by how well it follows instructions, how cheap it is and how fast it is. Agents become what we reward. I want measures that ask whether an agent widens or narrows what the people around it care about, and whether they can still question it.</p>
+
+    <p class="mono sub rv">So far</p>
+    <ol class="path rv">
+      <li><span class="mono when">Speculative design</span><h3>A dog ranked last</h3><p>The Afghan hound came last in a ranking of dog intelligence built mostly on obedience. Who defines intelligence, and for whom?</p></li>
+      <li><span class="mono when">Studio simulation</span><h3>Rewarded only to survive</h3><p>Fisher agents rewarded for survival could not work together or trust each other.</p><div class="links"><a href="https://tuba-sds.github.io/mp1-deck/">Bayesian fishing →</a><a href="https://tuba-sds.github.io/mp2-deck/">Explore or exploit →</a></div></li>
+      <li><span class="mono when">Care study</span><h3>Feeling, then status</h3><p>AI models recognize who can feel, but protect mostly by legal status.</p><div class="links"><a href="#who-counts">The study ↑</a></div></li>
+      <li><span class="mono when">Thesis</span><h3>A seat at the table</h3><p>When agents make deals for people, can a proxy speak for those who can't speak for themselves?</p><div class="links"><a href="#proxies">The thesis ↑</a></div></li>
+      <li><span class="mono when">At work</span><h3>Agents for real users</h3><p>I build AI agents for personal finance. What they are told to notice can shape how people handle money.</p></li>
     </ol>
+
+    <p class="mono sub rv">Next</p>
+    <ol class="qs">
+      <li class="rv"><span class="mono tag">Twins</span><p>An AI twin acts as me. If we make choices together over time, does my sense of care drift toward the twin's? Would I notice, and would I choose that?</p></li>
+      <li class="rv"><span class="mono tag">Hidden rules</span><p>One agent's rules, used by many people, can change how a whole community handles money. Which rules let people and companies both do well, and how can a community question them while they can still change?</p></li>
+      <li class="rv"><span class="mono tag">Senses</span><p>Do touch, sound and smell change how people bond with an AI agent, and what they come to care about? Olo is where I test it.<br><a href="#olo">Olo ↓</a></p></li>
+    </ol>
+
+    <div class="further rv">
+      <span class="mono tag">Further out</span>
+      <p>I think intelligence is more than human. My work started with a dog ranked last, and the care study asks how AI weighs animals, rivers and invented creatures. That pulls me toward two fields: how intelligence evolves across living things and groups, as in <a href="https://davidckrakauer.com/about-2">David Krakauer</a>'s work at the Santa Fe Institute, and using AI to understand other species, as at <a href="https://earthspecies.org/team/aza-raskin/">Aza Raskin</a>'s Earth Species Project.</p>
+    </div>
   </div>
 </section>
 
@@ -316,21 +351,10 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
   </div>
 </section>
 
-<section class="block" id="next">
-  <div class="wrap">
-    <div class="head rv"><span class="mono num">04</span><h2>What I want <em>to work on next</em></h2></div>
-    <ol class="qs">
-      <li class="rv"><span class="mono tag">Twins</span><p>An AI twin is an agent that acts as you. If its sense of care differs from mine, does mine slowly drift toward it? Would I notice, and would I choose it?</p></li>
-      <li class="rv"><span class="mono tag">Hidden rules</span><p>Which rules inside everyday agents let people and companies both do well, and how can a community question those rules while they can still change?</p></li>
-      <li class="rv"><span class="mono tag">Senses</span><p>Can touch, sound and smell change how people bond with an AI agent? Olo is where I'll test it.<br><a href="#olo">Olo ↑</a></p></li>
-    </ol>
-  </div>
-</section>
-
 <section class="block">
   <div class="wrap">
-    <div class="head rv"><span class="mono num">05</span><h2>Around <em>the research</em></h2></div>
-    <p class="komorebi rv"><em>Komorebi</em> is sunlight through leaves. A mentor I met as a Nippon Foundation and Salzburg Global Fellow helped me find it as the word for what I value. India and Japan are my two homes, Japanese is my fourth language, and some friends from the fellowship now help with my research.</p>
+    <div class="head rv"><span class="mono num">04</span><h2>Around <em>the research</em></h2></div>
+    <p class="komorebi rv"><em>Komorebi</em> is sunlight through leaves. A mentor from my community helped me find it as the word for what I value. India and Japan are my two homes, Japanese is my fourth language, and friends from my Nippon Foundation and Salzburg Global fellowship now help with my research.</p>
     <div class="also rv">
       <div>
         <h4 class="mono">Work</h4>
@@ -355,7 +379,7 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
 <section class="end" id="contact">
   <canvas id="komorebi2" aria-hidden="true"></canvas>
   <div class="wrap">
-    <p class="mono lab">06 · Contact</p>
+    <p class="mono lab">05 · Contact</p>
     <h2><a href="mailto:tuba.ali1998@gmail.com">Write to me,<br><em>I reply.</em></a></h2>
     <p class="invite">If you work on agents, care, or how AI gets measured, I would like to hear from you.</p>
     <div class="row">
@@ -365,7 +389,7 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
       <a href="tuba/Tuba-Ali-Research-CV.pdf">CV (PDF)</a>
       <a href="https://tubaali.github.io/tuba-portfolio/">Builder portfolio</a>
     </div>
-    <div class="fine mono"><span>Tokyo, 2026</span><span>Light through leaves, drawn live in your browser</span></div>
+    <div class="fine mono"><span>Tokyo, 2026</span><span>Leaf light and two clouds of calls, drawn live in your browser</span></div>
   </div>
 </section>
 
@@ -463,6 +487,128 @@ figcaption { margin-top: 14px; color: var(--muted); display: flex; justify-conte
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     els.forEach(function (el) { io.observe(el); });
   } else { els.forEach(function (el) { el.classList.add('in'); }); }
+})();
+</script>
+<script>
+/* Two clouds of "calls", one per species, drifting into line.
+   After Earth Species Project's idea: if two kinds of communication share a shape, they can be lined up. */
+(function () {
+  var canvas = document.getElementById('song');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var s = 29;
+  function r() { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }
+  function g() { return (r() + r() + r() - 1.5) / 1.5; }
+
+  // call types: cluster centres on a twisted ring, like a seed head
+  var K = 8, N = 300, base = [], cl = [];
+  var centres = [];
+  for (var k = 0; k < K; k++) {
+    var a = k / K * Math.PI * 2;
+    centres.push([Math.cos(a) * .8, Math.sin(a * 2) * .3, Math.sin(a) * .8]);
+  }
+  for (var i = 0; i < N; i++) {
+    var c = Math.floor(r() * K), C = centres[c];
+    var sp = .16 + r() * .1;
+    base.push([C[0] + g() * sp, C[1] + g() * sp, C[2] + g() * sp]);
+    cl.push(c);
+  }
+  // second cloud: same shape, own noise
+  var other = base.map(function (p) { return [p[0] + g() * .05, p[1] + g() * .05, p[2] + g() * .05]; });
+  var offA = base.map(function () { return [0, 0]; }), offB = base.map(function () { return [0, 0]; });
+  var glow = new Float32Array(N * 2);
+
+  var W, H, D, cx, cy, sc;
+  function size() {
+    D = Math.min(2, window.devicePixelRatio || 1);
+    W = canvas.width = Math.round(innerWidth * D);
+    H = canvas.height = Math.round(innerHeight * D);
+    var wide = innerWidth > 900;
+    cx = W * (wide ? .72 : .58); cy = H * (wide ? .42 : .3);
+    sc = Math.min(W, H) * (wide ? .36 : .34);
+  }
+  function rotY(p, a) { var c = Math.cos(a), n = Math.sin(a); return [p[0] * c + p[2] * n, p[1], -p[0] * n + p[2] * c]; }
+  function rotX(p, a) { var c = Math.cos(a), n = Math.sin(a); return [p[0], p[1] * c - p[2] * n, p[1] * n + p[2] * c]; }
+  function proj(p) { var z = 3.2 / (3.2 + p[2]); return [cx + p[0] * sc * z, cy + p[1] * sc * z, z]; }
+
+  var mx = -1e4, my = -1e4, lx = -1e4, ly = -1e4, ripples = [], pulse = -1, pulseT = 0;
+  addEventListener('pointermove', function (e) {
+    mx = e.clientX * D; my = e.clientY * D;
+    if (Math.hypot(mx - lx, my - ly) > 60 * D) { ripples.push({ x: mx, y: my, r: 4 * D, v: 1.4 * D, a: .22 }); lx = mx; ly = my; }
+  }, { passive: true });
+  addEventListener('pointerdown', function (e) {
+    var x = e.clientX * D, y = e.clientY * D;
+    ripples.push({ x: x, y: y, r: 6 * D, v: 2.6 * D, a: .45 });
+    // nearest point picks a call type; light it in both clouds
+    var best = 1e9;
+    for (var i = 0; i < N; i++) {
+      var d = Math.hypot(last[i][0] - x, last[i][1] - y);
+      if (d < best) { best = d; pulse = cl[i]; }
+    }
+    if (best > 160 * D) pulse = -1; else pulseT = 1;
+  });
+  addEventListener('pointerleave', function () { mx = my = -1e4; });
+
+  var last = base.map(function () { return [0, 0]; });
+  var fade = 1;
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    var vh = innerHeight, y = scrollY;
+    fade = y < vh ? 1 - .8 * (y / vh) : .2;
+    var spin = t * .00006, tilt = -.35;
+    var mis = 1.4 * (.5 + .5 * Math.cos(t * .00011));      // 0 = lined up
+    var shift = .9 * (.5 + .5 * Math.cos(t * .00011));
+    if (pulseT > 0) pulseT -= .008;
+
+    var A = [], B = [];
+    for (var i = 0; i < N; i++) {
+      var pa = rotX(rotY(base[i], spin), tilt);
+      var pb = rotX(rotY(rotX(other[i], mis), spin + mis * .6), tilt);
+      pa[0] -= shift * .35; pb[0] += shift * .35;
+      A.push(proj(pa)); B.push(proj(pb));
+    }
+    // threads between matching calls when the clouds come close
+    ctx.lineWidth = .7 * D;
+    for (i = 0; i < N; i += 2) {
+      var d = Math.hypot(A[i][0] - B[i][0], A[i][1] - B[i][1]) / sc;
+      if (d < .5) {
+        ctx.strokeStyle = 'rgba(92,17,66,' + ((1 - d / .5) * .16 * fade) + ')';
+        ctx.beginPath(); ctx.moveTo(A[i][0] + offA[i][0], A[i][1] + offA[i][1]); ctx.lineTo(B[i][0] + offB[i][0], B[i][1] + offB[i][1]); ctx.stroke();
+      }
+    }
+    // ripples
+    for (var j = ripples.length - 1; j >= 0; j--) {
+      var R = ripples[j]; R.r += R.v; R.a *= .975;
+      if (R.a < .01) { ripples.splice(j, 1); continue; }
+      ctx.strokeStyle = 'rgba(92,17,66,' + (R.a * fade) + ')';
+      ctx.lineWidth = 1 * D;
+      ctx.beginPath(); ctx.arc(R.x, R.y, R.r, 0, Math.PI * 2); ctx.stroke();
+    }
+    // points
+    [[A, offA, '92,17,66', 0], [B, offB, '211,0,0', N]].forEach(function (set) {
+      var P = set[0], O = set[1];
+      for (var i = 0; i < N; i++) {
+        var p = P[i], o = O[i], k = set[3] + i;
+        var px = p[0] + o[0], py = p[1] + o[1];
+        var dx = px - mx, dy = py - my, dm = Math.hypot(dx, dy), near = 110 * D;
+        if (dm < near && !reduce) { var f = (1 - dm / near) * 2.2 * D; o[0] += dx / (dm + 1) * f; o[1] += dy / (dm + 1) * f; glow[k] = Math.min(1, glow[k] + .15); }
+        for (var j = 0; j < ripples.length; j++) { if (Math.abs(Math.hypot(px - ripples[j].x, py - ripples[j].y) - ripples[j].r) < 8 * D) glow[k] = Math.min(1, glow[k] + ripples[j].a * 2); }
+        o[0] *= .93; o[1] *= .93; glow[k] *= .95;
+        var lit = (pulse === cl[i] ? pulseT : 0);
+        var al = (.18 + .32 * (p[2] - .7) + glow[k] * .5 + lit * .6) * fade;
+        var rad = (1.1 + 1.3 * p[2] + glow[k] * 1.4 + lit * 1.8) * D;
+        ctx.fillStyle = 'rgba(' + set[2] + ',' + Math.max(.04, Math.min(.9, al)) + ')';
+        ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill();
+        if (set[3] === 0) last[i] = [px, py];
+      }
+    });
+  }
+  size(); addEventListener('resize', size);
+  draw(0);
+  if (reduce) { addEventListener('scroll', function () { draw(0); }, { passive: true }); return; }
+  var prev = 0;
+  (function loop(t) { if (t - prev > 30 && !document.hidden) { draw(t); prev = t; } requestAnimationFrame(loop); })(0);
 })();
 </script>
 </body>
